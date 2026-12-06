@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Aminuddin Tamboli - BSc Computer Science Portfolio</title>
+  <meta name="description" content="Contact Aminuddin Tamboli about web development projects, internships or collaboration using the accessible contact form.">
+  <meta name="author" content="Aminuddin Tamboli">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14213d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact Aminuddin Tamboli">
+  <meta property="og:description" content="Get in touch about projects, internships or collaboration.">
+  <meta property="og:locale" content="en_IN">
+
+  <link rel="icon" href="profile.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="page-contact">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Aminuddin Tamboli</a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">&#9790;</span>
+      <span>Dark mode</span>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1>Contact Me</h1>
+    <p class="lead">
+      Have a question or an opportunity? Fill in the form below and I will
+      reply as soon as possible.
+    </p>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Send a message</h2>
+      <p id="required-note">Fields marked with an asterisk (<span aria-hidden="true">*</span><span class="visually-hidden">star</span>) are required.</p>
+
+      <form id="contact-form" action="#" method="post" aria-labelledby="form-heading" aria-describedby="required-note">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <div class="form-group">
+            <label for="name">Full name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name"
+                   required aria-required="true" aria-describedby="name-hint">
+            <p id="name-hint" class="hint">Enter your first and last name.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email"
+                   required aria-required="true" aria-describedby="email-hint">
+            <p id="email-hint" class="hint">Example: name@example.com</p>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number (optional)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel"
+                   aria-describedby="phone-hint">
+            <p id="phone-hint" class="hint">Include your country code if outside India.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your message</legend>
+
+          <div class="form-group">
+            <label for="subject">Subject <span aria-hidden="true">*</span></label>
+            <select id="subject" name="subject" required aria-required="true">
+              <option value="">Choose a subject</option>
+              <option value="project">Project enquiry</option>
+              <option value="internship">Internship or job</option>
+              <option value="collaboration">Collaboration</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required
+                      aria-required="true" aria-describedby="message-hint"></textarea>
+            <p id="message-hint" class="hint">Tell me briefly how I can help.</p>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="copy" name="copy" value="yes">
+            <label for="copy">Send me a copy of this message</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="button">Send message</button>
+      </form>
+
+      <!-- Announced to screen readers when updated by script.js -->
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside aria-labelledby="other-heading">
+      <h2 id="other-heading">Other ways to reach me</h2>
+      <ul>
+        <li>Email: <a href="mailto:tamboliaman974@gmail.com">tamboliaman974@gmail.com</a></li>
+        <li><a href="https://github.com/tamboliaman974-droid">My GitHub profile</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> Aminuddin Tamboli. All rights reserved.</p>
+    <address>
+      Email: <a href="mailto:tamboliaman974@gmail.com">tamboliaman974@gmail.com</a>
+    </address>
+    <nav aria-label="Footer">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

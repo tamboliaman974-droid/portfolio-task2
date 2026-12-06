@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Aminuddin Tamboli - BSc Computer Science Portfolio</title>
+  <meta name="description" content="Selected web development projects by Aminuddin Tamboli: an accessible portfolio, a JavaScript to-do app and a weather dashboard.">
+  <meta name="author" content="Aminuddin Tamboli">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14213d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects by Aminuddin Tamboli">
+  <meta property="og:description" content="Accessible portfolio, to-do app and weather dashboard.">
+  <meta property="og:locale" content="en_IN">
+
+  <link rel="icon" href="profile.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body class="page-projects">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Aminuddin Tamboli</a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">&#9790;</span>
+      <span>Dark mode</span>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1>My Projects</h1>
+    <p class="lead">A selection of work completed during my web development course.</p>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Featured work</h2>
+
+      <article aria-labelledby="proj1-title">
+        <h3 id="proj1-title">Accessible Portfolio Website</h3>
+        <p>
+          A multi-page portfolio built with semantic HTML5, ARIA labels and
+          SEO-friendly meta tags, aiming for a perfect Lighthouse score.
+        </p>
+        <p><strong>Technologies:</strong> HTML5, CSS3, WCAG 2.1</p>
+        <p><a href="index.html">View the portfolio home page <span class="visually-hidden">(this site)</span></a></p>
+      </article>
+
+      <article aria-labelledby="proj2-title">
+        <h3 id="proj2-title">To-Do List Application</h3>
+        <p>
+          A client-side task manager with add, edit, delete and filter
+          features, saving data in the browser using localStorage.
+        </p>
+        <p><strong>Technologies:</strong> JavaScript, DOM, localStorage</p>
+        <p><em>Status: coming soon</em></p>
+      </article>
+
+      <article aria-labelledby="proj3-title">
+        <h3 id="proj3-title">Weather Dashboard</h3>
+        <p>
+          A dashboard that fetches live weather data from a public REST API and
+          displays temperature, humidity and wind speed for any city.
+        </p>
+        <p><strong>Technologies:</strong> Fetch API, async/await, JSON</p>
+        <p><em>Status: coming soon</em></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> Aminuddin Tamboli. All rights reserved.</p>
+    <address>
+      Email: <a href="mailto:tamboliaman974@gmail.com">tamboliaman974@gmail.com</a>
+    </address>
+    <nav aria-label="Footer">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

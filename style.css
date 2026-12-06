@@ -1,0 +1,528 @@
+/* ==========================================================================
+   Aminuddin Tamboli - Portfolio
+   Task 2: Advanced CSS3 & Responsive Architecture
+
+   Contents
+   1. Design tokens (custom properties) and light/dark themes
+   2. Reset and base
+   3. Accessibility helpers
+   4. Layout shell (CSS Grid) - header, main, footer
+   5. Components (Flexbox) - nav, buttons, chips, cards, form
+   6. Page layouts (CSS Grid) - home, about, projects, contact
+   7. Responsive breakpoints (mobile-first): tablet 40em, desktop 64em
+   8. Preferences and print
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS ------------------------------------------------------- */
+:root {
+  /* Light theme (default) */
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f5fa;
+  --surface-2: #e7ebf4;
+  --text: #16181d;
+  --muted: #454b57;
+  --heading: #14213d;
+  --link: #0b4fb3;
+  --line: #c9cfdb;
+  --border: #6b7280;
+  --header-bg: #14213d;
+  --header-text: #ffffff;
+  --btn-bg: #14213d;
+  --btn-text: #ffffff;
+  --btn-hover: #0b1530;
+  --accent: #ffd166;
+  --focus: #ffd166;
+  --focus-halo: #14213d;
+  --danger: #b00020;
+  --success: #1b5e20;
+  --hero-grad: linear-gradient(135deg, #e9eefb 0%, #fdf3d8 100%);
+  --shadow: 0 1px 2px rgb(20 33 61 / 0.08), 0 6px 18px rgb(20 33 61 / 0.08);
+
+  /* Scale tokens shared by both themes */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --radius: 0.75rem;
+  --radius-sm: 0.4rem;
+  --content-width: 68rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Fluid type: scales smoothly between phone and desktop */
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+}
+
+/* Dark theme: chosen by the toggle... */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #212833;
+  --text: #e6edf3;
+  --muted: #aab4c0;
+  --heading: #8ab4ff;
+  --link: #79b8ff;
+  --line: #303845;
+  --border: #8b949e;
+  --header-bg: #0a0e14;
+  --header-text: #ffffff;
+  --btn-bg: #ffd166;
+  --btn-text: #14171c;
+  --btn-hover: #ffe08f;
+  --focus-halo: #000000;
+  --danger: #ff8a9b;
+  --success: #7ee29a;
+  --hero-grad: linear-gradient(135deg, #172033 0%, #2a2410 100%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+/* ...or by the visitor's system setting when they have not chosen */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #212833;
+    --text: #e6edf3;
+    --muted: #aab4c0;
+    --heading: #8ab4ff;
+    --link: #79b8ff;
+    --line: #303845;
+    --border: #8b949e;
+    --header-bg: #0a0e14;
+    --header-text: #ffffff;
+    --btn-bg: #ffd166;
+    --btn-text: #14171c;
+    --btn-hover: #ffe08f;
+    --focus-halo: #000000;
+    --danger: #ff8a9b;
+    --success: #7ee29a;
+    --hero-grad: linear-gradient(135deg, #172033 0%, #2a2410 100%);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.35);
+  }
+}
+
+/* 2. RESET AND BASE ------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 { line-height: 1.2; color: var(--heading); margin: 0 0 var(--space-3); text-wrap: balance; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p  { margin: 0 0 var(--space-3); }
+
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+ul { padding-left: 1.25rem; }
+
+/* 3. ACCESSIBILITY HELPERS ----------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-halo);
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: var(--space-2); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 4. LAYOUT SHELL (CSS GRID) --------------------------------------------- */
+/* The whole page is a 3-row grid: header / main (grows) / footer.
+   This keeps the footer at the bottom even on short pages. */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Header is a grid: mobile = brand + toggle on row 1, nav on row 2 */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand toggle"
+    "nav   nav";
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  background: var(--header-bg);
+  color: var(--header-text);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header .brand      { grid-area: brand; }
+.site-header nav         { grid-area: nav; }
+.site-header .theme-toggle { grid-area: toggle; }
+.site-header a { color: var(--header-text); }
+
+main {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+main:focus { outline: none; }
+
+.site-footer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+.site-footer p, .site-footer address { margin: 0; }
+.site-footer address { font-style: normal; }
+.site-footer a { color: var(--header-text); }
+
+/* 5. COMPONENTS (FLEXBOX) ------------------------------------------------ */
+.brand {
+  font-size: var(--step-1);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+/* Navigation: a flex row that wraps on small screens */
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;           /* comfortable touch target */
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.nav-list a:hover { background: rgb(255 255 255 / 0.14); text-decoration: underline; }
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--accent);
+  border-radius: 0;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-weight: 600;
+  color: var(--header-text);
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.theme-toggle:hover { background: rgb(255 255 255 / 0.16); }
+.theme-toggle[aria-pressed="true"] .theme-icon { transform: rotate(180deg); }
+.theme-icon { display: inline-block; transition: transform 0.35s ease; }
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: 2px solid var(--btn-bg);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.button:hover { background: var(--btn-hover); border-color: var(--btn-hover); transform: translateY(-2px); }
+.button-secondary { background: transparent; color: var(--heading); border-color: var(--heading); }
+.button-secondary:hover { background: var(--surface-2); border-color: var(--heading); }
+
+.hero .button-row, .hero p:has(.button) { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Cards: any card is a flex column so footers/links can sit at the bottom */
+.card-list li,
+main article {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-list li:hover, main article:hover { transform: translateY(-4px); }
+.card-list li > :last-child, main article > :last-child { margin-bottom: 0; }
+
+/* Skill chips (About page): flex-wrap */
+.page-about [aria-labelledby="skills-heading"] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.page-about [aria-labelledby="skills-heading"] li {
+  padding: 0.35rem 0.9rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Aside and definition list */
+aside {
+  background: var(--surface);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+}
+aside h2 { font-size: var(--step-1); }
+dl { margin: 0; display: grid; gap: var(--space-1); }
+dt { font-weight: 700; color: var(--heading); margin-top: var(--space-2); }
+dd { margin: 0; }
+
+.lead { font-size: var(--step-1); color: var(--muted); max-width: 42rem; }
+
+/* Form */
+fieldset {
+  min-inline-size: 0;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+legend { padding: 0 var(--space-2); font-weight: 700; color: var(--heading); }
+
+.form-group { margin-bottom: var(--space-3); }
+label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+
+input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+textarea { resize: vertical; }
+input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: var(--danger); }
+
+.hint { margin: var(--space-1) 0 0; font-size: 0.9rem; color: var(--muted); }
+
+.checkbox-group { display: flex; align-items: center; gap: var(--space-2); }
+.checkbox-group label { margin: 0; font-weight: 400; }
+.checkbox-group input { width: 1.4rem; height: 1.4rem; accent-color: var(--btn-bg); }
+
+#form-status { margin-top: var(--space-3); font-weight: 700; }
+#form-status.error   { color: var(--danger); }
+#form-status.success { color: var(--success); }
+
+/* 6. PAGE LAYOUTS (CSS GRID) --------------------------------------------- */
+/* Every page's main is a grid with consistent vertical rhythm */
+main { display: grid; gap: var(--space-5); align-content: start; }
+main > h1, main > .lead { margin-bottom: 0; }
+main > h1 + .lead { margin-top: calc(var(--space-4) * -1); }  /* pull intro closer to its title */
+main section > h2 { margin-bottom: var(--space-4); }
+
+/* Home: hero + cards */
+.hero {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+  padding: var(--space-5) var(--space-4);
+  background: var(--hero-grad);
+  border-radius: calc(var(--radius) * 1.5);
+  border: 1px solid var(--line);
+}
+.hero h1 { margin-bottom: var(--space-3); }
+.hero .lead { margin-inline: auto; }
+.avatar { margin: 0; }
+.avatar img {
+  width: clamp(7.5rem, 30vw, 11rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px solid var(--heading);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* About: stacked on mobile */
+.page-about main { grid-template-columns: 1fr; }
+.page-about main > * { margin: 0; }
+
+/* Projects: card grid */
+.page-projects section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3);
+}
+.page-projects section > h2 { grid-column: 1 / -1; margin-bottom: var(--space-1); }
+.page-projects article { margin: 0; }
+.page-projects article > p:last-child { margin-top: auto; padding-top: var(--space-2); }
+
+/* Contact: stacked on mobile */
+.page-contact main > * { margin: 0; }
+
+/* 7. RESPONSIVE BREAKPOINTS (mobile-first) ------------------------------- */
+
+/* Tablet and up: 640px */
+@media (min-width: 40em) {
+  .site-header, .site-footer, main { padding-inline: var(--space-4); }
+
+  /* Hero: photo left, text right */
+  .hero {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    text-align: left;
+    align-items: center;
+    padding: var(--space-5);
+  }
+  .hero .lead { margin-inline: 0; }
+
+  /* Footer: copyright + address side by side, nav below */
+  .site-footer {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+  .site-footer nav { grid-column: 1 / -1; }
+}
+
+/* Wide tablet: 832px - header fits on a single row */
+@media (min-width: 52em) {
+  .site-header {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand nav toggle";
+  }
+  .site-header nav .nav-list { justify-content: flex-end; }
+}
+
+/* Desktop and up: 1024px */
+@media (min-width: 64em) {
+  main { padding-block: var(--space-5) calc(var(--space-5) * 1.5); }
+
+  .hero { padding: calc(var(--space-5) * 1.4) calc(var(--space-5) * 1.6); gap: var(--space-5); }
+
+  /* About: two-column layout with named grid areas */
+  .page-about main {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title     title"
+      "bio       facts"
+      "education facts"
+      "skills    facts";
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+  .page-about main > h1                                  { grid-area: title; }
+  .page-about [aria-labelledby="bio-heading"]            { grid-area: bio; }
+  .page-about [aria-labelledby="education-heading"]      { grid-area: education; }
+  .page-about [aria-labelledby="skills-heading"]         { grid-area: skills; }
+  .page-about aside                                      { grid-area: facts; position: sticky; top: 6rem; margin: 0; }
+
+  /* Contact: form (wide) + side column */
+  .page-contact main {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "lead  lead"
+      "form  other";
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+  .page-contact main > h1                           { grid-area: title; }
+  .page-contact main > .lead                        { grid-area: lead; }
+  .page-contact [aria-labelledby="form-heading"]    { grid-area: form; }
+  .page-contact aside                               { grid-area: other; position: sticky; top: 6rem; }
+}
+
+/* Large screens: keep line lengths readable */
+@media (min-width: 90em) {
+  :root { --content-width: 76rem; }
+}
+
+/* 8. PREFERENCES AND PRINT ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .button, .theme-toggle { border: 2px solid ButtonText; }
+}
+
+@media print {
+  .site-header, .theme-toggle, .skip-link, form { display: none; }
+  body { color: #000; background: #fff; }
+  a { color: #000; }
+}

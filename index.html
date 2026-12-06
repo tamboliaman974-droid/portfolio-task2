@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Aminuddin Tamboli - BSc Computer Science Portfolio</title>
+  <meta name="description" content="Portfolio of Aminuddin Tamboli, a BSc Computer Science student building accessible, standards-based websites with HTML, CSS and JavaScript.">
+  <meta name="author" content="Aminuddin Tamboli">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14213d">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aminuddin Tamboli - BSc Computer Science Portfolio">
+  <meta property="og:description" content="Accessible, standards-based web projects by a BSc Computer Science student.">
+  <meta property="og:locale" content="en_IN">
+
+  <link rel="icon" href="profile.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body class="page-index">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Aminuddin Tamboli</a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">&#9790;</span>
+      <span>Dark mode</span>
+    </button>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <figure class="avatar">
+        <img src="profile.svg" width="160" height="160"
+             alt="Illustrated portrait placeholder of Aminuddin Tamboli, a smiling student with short hair">
+      </figure>
+      <div>
+        <h1 id="hero-heading">Hi, I'm Aminuddin Tamboli</h1>
+        <p class="lead">BSc Computer Science student who builds fast, accessible and well-structured websites.</p>
+        <p>
+          <a class="button" href="projects.html">View my projects</a>
+          <a class="button button-secondary" href="contact.html">Get in touch</a>
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">What I work with</h2>
+      <ul class="card-list">
+        <li>
+          <h3>HTML5</h3>
+          <p>Semantic, meaningful markup that works for everyone.</p>
+        </li>
+        <li>
+          <h3>CSS3</h3>
+          <p>Responsive layouts using Grid, Flexbox and custom properties.</p>
+        </li>
+        <li>
+          <h3>JavaScript</h3>
+          <p>DOM manipulation, events, async code and REST APIs.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Latest update</h2>
+      <article>
+        <h3>Portfolio website in progress</h3>
+        <p>
+          <time datetime="2026-12-05">5 December 2026</time> -
+          Started building this portfolio as part of my web development course.
+          Read more <a href="about.html">about me</a>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> Aminuddin Tamboli. All rights reserved.</p>
+    <address>
+      Email: <a href="mailto:tamboliaman974@gmail.com">tamboliaman974@gmail.com</a>
+    </address>
+    <nav aria-label="Footer">
+      <ul class="nav-list">
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
